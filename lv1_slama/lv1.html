@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        const body = d3.select("body");
+        body.append("h1")
+            .html("Vizualizacija podataka LV1")
+ 
+        const prviDiv = body.append("div");
+        prviDiv.append("h2")
+            .html("Podnaslov 1")
+        prviDiv.append("p")
+            .html("Tekst 1.")
+ 
+        const drugiDiv = body.append("div");
+        drugiDiv.append("h2")
+                .html("Podnaslov 2")
+        drugiDiv.append("p")
+                .html("Tekst 2.")
+ 
+        d3.selectAll("p")
+          .text("Proizvoljni tekst");
+ 
+        d3.selectAll("div").attr("id", function(d, i) {
+            return "ID" + (i + 1); 
+        });
+ 
+        body.append("hr");
+ 
+        const podaci = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        const body3 = d3.select("body");
+        body.append("h1").text("Vizualizacija podataka - zadatak 3");
+ 
+        const divovi = body.selectAll("div.novi") 
+            .data(podaci)                            
+            .enter()                                 
+            .append("div")                          
+            .attr("class", "novi")               
+            .attr("id", function(d) { 
+                return "ID" + d;});
+ 
+        divovi.append("h2")
+        .text(function(d) { 
+            return "Podnaslov " + d; 
+        });
+ 
+        divovi.append("p")
+        .text(function(d) { 
+            return "Ovo je tekstualni sadržaj " + d + "."; 
+        });
+ 
+        body.append("hr");
+ 
+ 
+        const svg = d3.select("body")
+        .append("svg")
+        .attr("width", 200)
+        .attr("height", 700);
+ 
+        svg.append("rect")
+        .attr("x", 20)
+        .attr("y", 20)
+        .attr("width", 100)
+        .attr("height", 600)
+        .attr("fill", "yellow")
+        .attr("stroke", "black")
+        .attr("stroke-width", 5)
+        .style("fill-opacity", 0.5)
+        .style("stroke-opacity", 1.0);
+ 
+ 
+        const svg1 = d3.select("body")
+        .append("svg")
+        .attr("width", 600)
+        .attr("height", 400);
+ 
+        const razmak = 110
+        const krugovi = [
+            {color: "#0081C8", x: 150, y: 150},
+            {color: "#000000", x: 150 + razmak, y: 150},
+            {color: "#EE334E", x: 150 + (razmak * 2), y: 150},
+ 
+            {color: "#FCB316", x: 150 + (razmak / 2), y: 195 },
+            {color: "#10A651", x: 150 + (razmak / 2) + razmak, y: 195}
+        ];
+ 
+        svg1.selectAll("circle")
+        .data(krugovi)
+        .enter()
+        .append("circle")
+        .attr("cx", function(d) {
+            return d.x;
+        })
+        .attr("cy", function(d) {
+            return d.y;
+        })
+        .attr("r", 50)
+        .attr("fill", "none")
+        .attr("stroke", function(d){
+            return d.color;
+        })
+        .attr("stroke-width", 8);
+ 
+ 
+        
+        const svg2 = d3.select("body")
+            .append("svg")
+            .attr("width", 800)
+            .attr("height", 600);
+ 
+        
+        svg2.append("rect")
+            .attr("x", 0)
+            .attr("y", 0)
+            .attr("width", 800)
+            .attr("height", 600)
+            .attr("fill", "#87CEEB"); 
+ 
+       
+        svg2.append("rect")
+            .attr("x", 0)
+            .attr("y", 400) 
+            .attr("width", 800)
+            .attr("height", 500)
+            .attr("fill", "#7CFC00"); 
+ 
+        
+        svg2.append("circle")
+            .attr("cx", 100)
+            .attr("cy", 100)
+            .attr("r", 50)   
+            .attr("fill", "#FFD700"); 
+ 
+        
+        svg2.append("circle")
+            .attr("cx", 300)
+            .attr("cy", 80)
+            .attr("r", 30)
+            .attr("fill", "white");
+ 
+        svg2.append("circle")
+           .attr("cx", 330)
+           .attr("cy", 80)
+           .attr("r", 35)
+           .attr("fill", "white");
+ 
+        
+        svg2.append("rect")
+            .attr("x", 250) 
+            .attr("y", 250) 
+            .attr("width", 300)
+            .attr("height", 250)
+            .attr("fill", "#DEB887"); 
+ 
+        
+        svg2.append("polygon")
+            .attr("points", "250,250 400,150 550,250")
+            .attr("fill", "#A52A2A"); 
+ 
+       
+        svg2.append("rect")
+            .attr("x", 370) 
+            .attr("y", 380) 
+            .attr("width", 60)
+            .attr("height", 120)
+            .attr("fill", "#8B4513"); 
+ 
+        
+        svg2.append("circle")
+            .attr("cx", 420) 
+            .attr("cy", 440) 
+            .attr("r", 5)
+            .attr("fill", "#FFD700"); 
+ 
+        
+        svg2.append("rect")
+            .attr("x", 290) 
+            .attr("y", 300) 
+            .attr("width", 60)
+            .attr("height", 60)
+            .attr("stroke", "black")
+            .attr("fill", "#ADD8E6"); 
+ 
+        svg2.append("rect")
+            .attr("x", 450) 
+            .attr("y", 300) 
+            .attr("width", 60)
+            .attr("height", 60)
+            .attr("stroke", "black")
+            .attr("fill", "#ADD8E6");
+ 
+ 
+        </script>
+</body>
+</html>
